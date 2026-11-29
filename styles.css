@@ -101,22 +101,20 @@
   }
 }
 
-/* ===== MOBILE VIDEO FIX: Show static image on phones ===== */
+/* ===== MOBILE VIDEO FIX: Let videos play on phones ===== */
 @media (max-width: 768px) {
-  .scene-video { display: none !important; }
+  .scene-video {
+    display: block !important;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    opacity: 0.86;
+  }
   .cinematic-scene .scene-sticky {
     position: relative;
-    background: linear-gradient(135deg, #071827 0%, #0d2847 50%, #071827 100%);
-  }
-  .cinematic-scene .scene-sticky::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background-image: url('assets/images/lab-building.png');
-    background-size: cover;
-    background-position: center;
-    opacity: 0.4;
-    z-index: 0;
+    background: #061521;
   }
   .cinematic-scene .scene-copy {
     position: relative;
