@@ -100,3 +100,12 @@
     margin-bottom: 12px;
   }
 }
+/* On phones, replace the cinematic videos with a static poster */
+@media (max-width: 768px) {
+  .bg-video, .film-video { display: none; }
+  .hero, .film-section {
+    background-image: url('assets/images/lab-building.png');
+    background-size: cover;
+    background-position: center;
+  }
+}
