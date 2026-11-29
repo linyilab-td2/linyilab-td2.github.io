@@ -12,16 +12,16 @@
 /* ===== Updated Lab Clock Timezone (Larger & Yellow) ===== */
 .clock-tz {
     margin-top: 8px;
-    font-size: 12px;
+    font-size: 12px;               /* Increased from 9px */
     letter-spacing: 0.15em;
-    color: #fbbf24;
+    color: #fbbf24;                /* Professional warm yellow/amber */
     text-transform: uppercase;
-    font-weight: 600;
+    font-weight: 600;              /* Makes it stand out nicely */
 }
 .clock-tz::before {
     content: '●';
     margin-right: 6px;
-    color: #fbbf24;
+    color: #fbbf24;                /* Makes the pulsing dot yellow too */
     animation: clockPulse 2s ease-in-out infinite;
 }
 .clock-cal{margin-top:16px;padding-top:14px;border-top:1px solid rgba(102,209,200,.18)}
@@ -35,8 +35,7 @@
 @keyframes clockPulse{0%,100%{opacity:1}50%{opacity:.3}}
 @media(max-width:850px){.lab-clock{top:96px;right:18px;bottom:auto;transform:none;width:auto;padding:12px 16px}.clock-time{font-size:1.3rem}.clock-date{font-size:10px}.clock-tz,.clock-cal{display:none}}
 @media(prefers-reduced-motion:reduce){.clock-sep,.clock-tz::before{animation:none}}
-
-/* ===== Hero text-size harmonization ===== */
+/* ===== Hero text-size harmonization (append at end of styles.css) ===== */
 .eyebrow{font-size:12px}
 .hero-kicker{font-size:14px}
 .hero-sub{font-size:clamp(16px,1.6vw,20px)}
@@ -44,11 +43,13 @@
 .hero-footer{font-size:11px;letter-spacing:.18em}
 .hero-footer b{margin-left:10px}
 .desktop-nav a{font-size:12px}
+/* clock + calendar harmony */
 .clock-date{font-size:13px}
 .cal-head{font-size:12px}
 .cal-cell{font-size:11px}
 .cal-dow{font-size:10px}
 
+/* keep mobile compact but readable */
 @media(max-width:600px){
   .eyebrow{font-size:10px}
   .hero-kicker{font-size:11px}
@@ -57,7 +58,6 @@
   .hero-footer{font-size:9px}
   .desktop-nav a{font-size:11px}
 }
-
 /* ===== Larger Lab Visits counter pill ===== */
 .visit-pill {
   font-size: 13px !important;
@@ -98,26 +98,5 @@
     font-size: 12px !important;
     padding: 8px 14px !important;
     margin-bottom: 12px;
-  }
-}
-
-/* ===== MOBILE VIDEO FIX: Let videos play on phones ===== */
-@media (max-width: 768px) {
-  .scene-video {
-    display: block !important;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    inset: 0;
-    object-fit: cover;
-    opacity: 0.86;
-  }
-  .cinematic-scene .scene-sticky {
-    position: relative;
-    background: #061521;
-  }
-  .cinematic-scene .scene-copy {
-    position: relative;
-    z-index: 1;
   }
 }
