@@ -20,6 +20,29 @@
     .impact-bar .num{display:block;font:700 clamp(28px,3.5vw,42px) Manrope,sans-serif;color:#66d1c8;letter-spacing:-.02em;margin-bottom:8px}
     .impact-bar .label{display:block;font-size:11px;letter-spacing:.15em;color:#a9c0cb;text-transform:uppercase;font-family:'DM Sans',sans-serif}
     @media(max-width:768px){.impact-bar{grid-template-columns:repeat(2,1fr)}.impact-bar .metric:nth-child(2){border-right:none}.impact-bar .metric:nth-child(1),.impact-bar .metric:nth-child(2){border-bottom:1px solid rgba(102,209,200,.15)}}
+    
+    /* MOBILE VIDEO FIX: Show static image on phones instead of video */
+    @media (max-width: 768px) {
+      .scene-video { display: none !important; }
+      .cinematic-scene .scene-sticky {
+        background: linear-gradient(135deg, #071827 0%, #0d2847 50%, #071827 100%);
+        min-height: 100vh;
+      }
+      .cinematic-scene .scene-sticky::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-image: url('assets/images/lab-building.png');
+        background-size: cover;
+        background-position: center;
+        opacity: 0.4;
+        z-index: 0;
+      }
+      .cinematic-scene .scene-copy {
+        position: relative;
+        z-index: 1;
+      }
+    }
   </style>
 </head>
 <body>
@@ -75,10 +98,10 @@
 
     <!-- IMPACT METRICS BAR (lab-wide, collective facts) -->
     <section class="impact-bar">
-     <div class="metric">
-  <span class="num">6</span>
-  <span class="label" data-en="Research Directions" data-zh="研究方向">Research Directions</span>
-</div>
+      <div class="metric">
+        <span class="num">6</span>
+        <span class="label" data-en="Research Directions" data-zh="研究方向">Research Directions</span>
+      </div>
       <div class="metric">
         <span class="num">27+</span>
         <span class="label" data-en="Master's Students" data-zh="在读硕士">Master's Students</span>
@@ -88,15 +111,15 @@
         <span class="label" data-en="Partner Countries" data-zh="合作国家">Partner Countries</span>
       </div>
       <div class="metric">
-  <span class="num">6</span>
-  <span class="label" data-en="Research Directions" data-zh="研究方向">Research Directions</span>
-</div>
+        <span class="num">6</span>
+        <span class="label" data-en="Research Directions" data-zh="研究方向">Research Directions</span>
+      </div>
     </section>
 
     <div id="cinematic" class="cinematic-sequence" aria-label="Cinematic laboratory introduction">
       <section class="cinematic-scene" data-scene="0">
         <div class="scene-sticky">
-          <video class="scene-video" muted playsinline preload="metadata" disablepictureinpicture poster="" aria-label="Cinematic visualization of the university laboratory building">
+          <video class="scene-video" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture poster="assets/images/lab-building.png" aria-label="Cinematic visualization of the university laboratory building">
             <source src="assets/video/scene-01-laboratory.mp4" type="video/mp4">
           </video>
           <div class="scene-vignette"></div><div class="scene-grain"></div>
@@ -110,7 +133,7 @@
       </section>
       <section class="cinematic-scene" data-scene="1">
         <div class="scene-sticky">
-          <video class="scene-video" muted playsinline preload="metadata" aria-label="Scientific visualization of nanoparticle drug delivery">
+          <video class="scene-video" muted playsinline webkit-playsinline preload="auto" aria-label="Scientific visualization of nanoparticle drug delivery">
             <source src="assets/video/scene-02-nanoparticle.mp4" type="video/mp4">
           </video>
           <div class="scene-vignette"></div><div class="scene-grain"></div>
@@ -124,7 +147,7 @@
       </section>
       <section class="cinematic-scene" data-scene="2">
         <div class="scene-sticky">
-          <video class="scene-video" muted playsinline preload="metadata" aria-label="Scientific visualization of molecular discovery">
+          <video class="scene-video" muted playsinline webkit-playsinline preload="auto" aria-label="Scientific visualization of molecular discovery">
             <source src="assets/video/scene-03-molecular-discovery.mp4" type="video/mp4">
           </video>
           <div class="scene-vignette"></div><div class="scene-grain"></div>
@@ -156,48 +179,47 @@
     <section class="research-section section-pad" id="research">
       <div class="section-heading"><p class="eyebrow">02 — RESEARCH</p><h2 data-en="Seven pillars that<br><em>drive our science.</em>" data-zh="七大支柱<br><em>驱动我们的科学。</em>">Seven pillars that<br><em>drive our science.</em></h2></div>
       <div class="research-grid">
-  <article class="research-card">
-    <span>01</span>
-    <div class="card-symbol">🌿</div>
-    <h3 data-en="Natural Products & Medicinal Plant Science" data-zh="天然产物与药用植物科学">Natural Products & Medicinal Plant Science</h3>
-    <p data-en="Discovery and development of bioactive compounds from medicinal plants, including biosynthetic pathway elucidation and quality evaluation." data-zh="从药用植物中发现和开发生物活性化合物，包括生物合成途径解析和质量评价。">Discovery and development of bioactive compounds from medicinal plants, including biosynthetic pathway elucidation and quality evaluation.</p>
-  </article>
-  <article class="research-card">
-    <span>02</span>
-    <div class="card-symbol">🎯</div>
-    <h3 data-en="Targeted Drug Delivery & Theranostics" data-zh="靶向药物递送与诊疗一体化">Targeted Drug Delivery & Theranostics</h3>
-    <p data-en="Design of nanoscale delivery systems, polymeric nanoparticles, and lipid-based formulations for targeted tissue repair and sustained-release." data-zh="设计纳米级递送系统、聚合物纳米颗粒和脂质体制剂，用于靶向组织修复和缓释。">Design of nanoscale delivery systems, polymeric nanoparticles, and lipid-based formulations for targeted tissue repair and sustained-release.</p>
-  </article>
-  <article class="research-card">
-    <span>03</span>
-    <div class="card-symbol">💻</div>
-    <h3 data-en="Computational Biology & In Silico Discovery" data-zh="计算生物学与计算机辅助药物发现">Computational Biology & In Silico Discovery</h3>
-    <p data-en="Integration of molecular docking, network pharmacology, 3D-QSAR, and multi-omics analysis to accelerate drug discovery." data-zh="整合分子对接、网络药理学、3D-QSAR和多组学分析，以加速药物发现。">Integration of molecular docking, network pharmacology, 3D-QSAR, and multi-omics analysis to accelerate drug discovery.</p>
-  </article>
-  <article class="research-card">
-    <span>04</span>
-    <div class="card-symbol">🌍</div>
-    <h3 data-en="Toxicology & Environmental Health" data-zh="毒理学与环境健康">Toxicology & Environmental Health</h3>
-    <p data-en="Mechanistic studies on how environmental pollutants, heavy metals, and xenobiotics affect reproductive health and organ systems." data-zh="研究环境污染物、重金属和外源物如何影响生殖健康和器官系统的机制。">Mechanistic studies on how environmental pollutants, heavy metals, and xenobiotics affect reproductive health and organ systems.</p>
-  </article>
-  <article class="research-card">
-    <span>05</span>
-    <div class="card-symbol">🧪</div>
-    <h3 data-en="Anti-Fibrosis & TCM Modernization" data-zh="抗纤维化与中药现代化">Anti-Fibrosis & TCM Modernization</h3>
-    <p data-en="Screening of targeted anti-fibrotic compounds from natural sources and modernization of traditional medicine through evidence-based research." data-zh="从天然来源中筛选靶向抗纤维化化合物，并通过循证研究推动传统医学现代化。">Screening of targeted anti-fibrotic compounds from natural sources and modernization of traditional medicine through evidence-based research.</p>
-  </article>
-  <article class="research-card">
-    <span>06</span>
-    <div class="card-symbol">🧬</div>
-    <h3 data-en="Reproductive Toxicology & Mitochondrial Medicine" data-zh="生殖毒理学与线粒体医学">Reproductive Toxicology & Mitochondrial Medicine</h3>
-    <p data-en="Mechanistic studies on pollutant-induced reproductive injury and pharmacological mitigation using biogenic amines (e.g., taurine, carnosine)." data-zh="研究污染物诱导的生殖损伤机制，以及使用生物胺（如牛磺酸、肌肽）的药理学缓解策略。">Mechanistic studies on pollutant-induced reproductive injury and pharmacological mitigation using biogenic amines (e.g., taurine, carnosine).</p>
-  </article>
-</div>
-
-<p class="small-note" style="text-align:center; margin-top:30px;">
-  <a href="research.html" class="text-link" data-en="View all 7 research directions (incl. Hepatorenal Toxicology & Fibrosis) ↗" data-zh="查看全部 7 个研究方向（含肝肾毒理学与纤维化）↗">View all 7 research directions (incl. Hepatorenal Toxicology & Fibrosis) ↗</a>
-</p>
+        <article class="research-card">
+          <span>01</span>
+          <div class="card-symbol">🌿</div>
+          <h3 data-en="Natural Products & Medicinal Plant Science" data-zh="天然产物与药用植物科学">Natural Products & Medicinal Plant Science</h3>
+          <p data-en="Discovery and development of bioactive compounds from medicinal plants, including biosynthetic pathway elucidation and quality evaluation." data-zh="从药用植物中发现和开发生物活性化合物，包括生物合成途径解析和质量评价。">Discovery and development of bioactive compounds from medicinal plants, including biosynthetic pathway elucidation and quality evaluation.</p>
+        </article>
+        <article class="research-card">
+          <span>02</span>
+          <div class="card-symbol">🎯</div>
+          <h3 data-en="Targeted Drug Delivery & Theranostics" data-zh="靶向药物递送与诊疗一体化">Targeted Drug Delivery & Theranostics</h3>
+          <p data-en="Design of nanoscale delivery systems, polymeric nanoparticles, and lipid-based formulations for targeted tissue repair and sustained-release." data-zh="设计纳米级递送系统、聚合物纳米颗粒和脂质体制剂，用于靶向组织修复和缓释。">Design of nanoscale delivery systems, polymeric nanoparticles, and lipid-based formulations for targeted tissue repair and sustained-release.</p>
+        </article>
+        <article class="research-card">
+          <span>03</span>
+          <div class="card-symbol">💻</div>
+          <h3 data-en="Computational Biology & In Silico Discovery" data-zh="计算生物学与计算机辅助药物发现">Computational Biology & In Silico Discovery</h3>
+          <p data-en="Integration of molecular docking, network pharmacology, 3D-QSAR, and multi-omics analysis to accelerate drug discovery." data-zh="整合分子对接、网络药理学、3D-QSAR和多组学分析，以加速药物发现。">Integration of molecular docking, network pharmacology, 3D-QSAR, and multi-omics analysis to accelerate drug discovery.</p>
+        </article>
+        <article class="research-card">
+          <span>04</span>
+          <div class="card-symbol">🌍</div>
+          <h3 data-en="Toxicology & Environmental Health" data-zh="毒理学与环境健康">Toxicology & Environmental Health</h3>
+          <p data-en="Mechanistic studies on how environmental pollutants, heavy metals, and xenobiotics affect reproductive health and organ systems." data-zh="研究环境污染物、重金属和外源物如何影响生殖健康和器官系统的机制。">Mechanistic studies on how environmental pollutants, heavy metals, and xenobiotics affect reproductive health and organ systems.</p>
+        </article>
+        <article class="research-card">
+          <span>05</span>
+          <div class="card-symbol">🧪</div>
+          <h3 data-en="Anti-Fibrosis & TCM Modernization" data-zh="抗纤维化与中药现代化">Anti-Fibrosis & TCM Modernization</h3>
+          <p data-en="Screening of targeted anti-fibrotic compounds from natural sources and modernization of traditional medicine through evidence-based research." data-zh="从天然来源中筛选靶向抗纤维化化合物，并通过循证研究推动传统医学现代化。">Screening of targeted anti-fibrotic compounds from natural sources and modernization of traditional medicine through evidence-based research.</p>
+        </article>
+        <article class="research-card">
+          <span>06</span>
+          <div class="card-symbol">🧬</div>
+          <h3 data-en="Reproductive Toxicology & Mitochondrial Medicine" data-zh="生殖毒理学与线粒体医学">Reproductive Toxicology & Mitochondrial Medicine</h3>
+          <p data-en="Mechanistic studies on pollutant-induced reproductive injury and pharmacological mitigation using biogenic amines (e.g., taurine, carnosine)." data-zh="研究污染物诱导的生殖损伤机制，以及使用生物胺（如牛磺酸、肌肽）的药理学缓解策略。">Mechanistic studies on pollutant-induced reproductive injury and pharmacological mitigation using biogenic amines (e.g., taurine, carnosine).</p>
+        </article>
       </div>
+
+      <p class="small-note" style="text-align:center; margin-top:30px;">
+        <a href="research.html" class="text-link" data-en="View all 7 research directions (incl. Hepatorenal Toxicology & Fibrosis) ↗" data-zh="查看全部 7 个研究方向（含肝肾毒理学与纤维化）↗">View all 7 research directions (incl. Hepatorenal Toxicology & Fibrosis) ↗</a>
+      </p>
       <p class="small-note" data-en="Research topics shown here are an initial website framework and should be confirmed by the laboratory before publication." data-zh="此处研究主题为网站初始框架，正式发布前须由实验室确认。">Research topics shown here are an initial website framework and should be confirmed by the laboratory before publication.</p>
     </section>
 
@@ -322,8 +344,8 @@
     <section class="content-section section-pad" id="publications">
       <div class="section-heading"><p class="eyebrow">04 — PUBLICATIONS</p><h2 data-en="Research in the<br><em>scholarly record.</em>" data-zh="学术成果<br><em>记录与分享。</em>">Research in the<br><em>scholarly record.</em></h2></div>
       <div class="section-body"><p class="lead" data-en="Explore peer-reviewed articles, reviews and other research outputs from our team." data-zh="了解团队发表的同行评审论文、综述及其他科研成果。">Explore peer-reviewed articles, reviews and other research outputs from our team.</p><p data-en="A searchable publication catalogue with DOI links, authors, journals and publication years will be added in a later stage." data-zh="后续将建立可检索的成果目录，包含 DOI、作者、期刊及发表年份。">A searchable publication catalogue with DOI links, authors, journals and publication years will be added in a later stage.</p><a href="publications.html" style="display: inline-block; padding: 15px 30px; background-color: #00d4ff; color: #000000; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 1rem; margin-top: 20px; transition: all 0.3s ease;">
-    Explore Our Publications ↗
-</a></div>
+        Explore Our Publications ↗
+      </a></div>
     </section>
 
     <section class="research-section section-pad" id="projects">
@@ -378,7 +400,7 @@
     </div>
     
     <div class="footer-right">
-            <!-- Lab Visits counter (real global count, Abacus API) -->
+      <!-- Lab Visits counter (real global count, Abacus API) -->
       <div class="visit-pill" aria-label="Website visit counter">
         <span class="visit-ico">👁</span>
         <span class="visit-num" id="visitTotal">—</span>
@@ -403,19 +425,16 @@
   <script>
 /* ===== Lab Visits counter via Abacus (free, no backend, real global counts) ===== */
 (function(){
-  var KEY = "td2-linyi-lab-2026";                // unique key for your site
+  var KEY = "td2-linyi-lab-2026";
   var totalEl = document.getElementById("visitTotal");
   var todayEl = document.getElementById("visitToday");
   if(!totalEl) return;
-  var today = new Date().toISOString().slice(0,10); // YYYY-MM-DD
-  // 1) increment total once per page load
+  var today = new Date().toISOString().slice(0,10);
   fetch("https://abacus.jasoncameron.dev/hit/"+KEY).catch(function(){});
-  // 2) read total
   fetch("https://abacus.jasoncameron.dev/value/"+KEY)
     .then(function(r){return r.text();})
     .then(function(n){ totalEl.textContent = Number(n).toLocaleString(); })
     .catch(function(){ totalEl.textContent = "—"; });
-  // 3) daily counter (separate key per date)
   fetch("https://abacus.jasoncameron.dev/hit/"+KEY+"-"+today).catch(function(){});
   fetch("https://abacus.jasoncameron.dev/value/"+KEY+"-"+today)
     .then(function(r){return r.text();})
