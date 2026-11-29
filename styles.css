@@ -12,16 +12,16 @@
 /* ===== Updated Lab Clock Timezone (Larger & Yellow) ===== */
 .clock-tz {
     margin-top: 8px;
-    font-size: 12px;               /* Increased from 9px */
+    font-size: 12px;
     letter-spacing: 0.15em;
-    color: #fbbf24;                /* Professional warm yellow/amber */
+    color: #fbbf24;
     text-transform: uppercase;
-    font-weight: 600;              /* Makes it stand out nicely */
+    font-weight: 600;
 }
 .clock-tz::before {
     content: '●';
     margin-right: 6px;
-    color: #fbbf24;                /* Makes the pulsing dot yellow too */
+    color: #fbbf24;
     animation: clockPulse 2s ease-in-out infinite;
 }
 .clock-cal{margin-top:16px;padding-top:14px;border-top:1px solid rgba(102,209,200,.18)}
@@ -35,7 +35,8 @@
 @keyframes clockPulse{0%,100%{opacity:1}50%{opacity:.3}}
 @media(max-width:850px){.lab-clock{top:96px;right:18px;bottom:auto;transform:none;width:auto;padding:12px 16px}.clock-time{font-size:1.3rem}.clock-date{font-size:10px}.clock-tz,.clock-cal{display:none}}
 @media(prefers-reduced-motion:reduce){.clock-sep,.clock-tz::before{animation:none}}
-/* ===== Hero text-size harmonization (append at end of styles.css) ===== */
+
+/* ===== Hero text-size harmonization ===== */
 .eyebrow{font-size:12px}
 .hero-kicker{font-size:14px}
 .hero-sub{font-size:clamp(16px,1.6vw,20px)}
@@ -43,13 +44,11 @@
 .hero-footer{font-size:11px;letter-spacing:.18em}
 .hero-footer b{margin-left:10px}
 .desktop-nav a{font-size:12px}
-/* clock + calendar harmony */
 .clock-date{font-size:13px}
 .cal-head{font-size:12px}
 .cal-cell{font-size:11px}
 .cal-dow{font-size:10px}
 
-/* keep mobile compact but readable */
 @media(max-width:600px){
   .eyebrow{font-size:10px}
   .hero-kicker{font-size:11px}
@@ -58,6 +57,7 @@
   .hero-footer{font-size:9px}
   .desktop-nav a{font-size:11px}
 }
+
 /* ===== Larger Lab Visits counter pill ===== */
 .visit-pill {
   font-size: 13px !important;
@@ -100,12 +100,26 @@
     margin-bottom: 12px;
   }
 }
-/* On phones, replace the cinematic videos with a static poster */
+
+/* ===== MOBILE VIDEO FIX: Show static image on phones ===== */
 @media (max-width: 768px) {
-  .bg-video, .film-video { display: none; }
-  .hero, .film-section {
+  .scene-video { display: none !important; }
+  .cinematic-scene .scene-sticky {
+    position: relative;
+    background: linear-gradient(135deg, #071827 0%, #0d2847 50%, #071827 100%);
+  }
+  .cinematic-scene .scene-sticky::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
     background-image: url('assets/images/lab-building.png');
     background-size: cover;
     background-position: center;
+    opacity: 0.4;
+    z-index: 0;
+  }
+  .cinematic-scene .scene-copy {
+    position: relative;
+    z-index: 1;
   }
 }
