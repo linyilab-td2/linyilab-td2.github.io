@@ -378,15 +378,7 @@
     </div>
     
     <div class="footer-right">
-            <!-- Lab Visits counter (real global count, Abacus API) -->
-      <div class="visit-pill" aria-label="Website visit counter">
-        <span class="visit-ico">👁</span>
-        <span class="visit-num" id="visitTotal">—</span>
-        <span class="visit-lbl" data-en="visits" data-zh="次访问">visits</span>
-        <span class="visit-sep">·</span>
-        <span class="visit-today" id="visitToday">—</span>
-        <span class="visit-lbl" data-en="today" data-zh="今日">today</span>
-      </div>
+          
       <span>School of Medicine · Linyi University · China</span>
       <a href="#top">BACK TO TOP ↑</a>
       <small>© <span id="year"></span> Laboratory of Targeted Drug Discovery and Delivery</small>
@@ -400,29 +392,6 @@
   </footer>
 
   <script src="script.js"></script>
-  <script>
-/* ===== Lab Visits counter via Abacus (free, no backend, real global counts) ===== */
-(function(){
-  var KEY = "td2-linyi-lab-2026";                // unique key for your site
-  var totalEl = document.getElementById("visitTotal");
-  var todayEl = document.getElementById("visitToday");
-  if(!totalEl) return;
-  var today = new Date().toISOString().slice(0,10); // YYYY-MM-DD
-  // 1) increment total once per page load
-  fetch("https://abacus.jasoncameron.dev/hit/"+KEY).catch(function(){});
-  // 2) read total
-  fetch("https://abacus.jasoncameron.dev/value/"+KEY)
-    .then(function(r){return r.text();})
-    .then(function(n){ totalEl.textContent = Number(n).toLocaleString(); })
-    .catch(function(){ totalEl.textContent = "—"; });
-  // 3) daily counter (separate key per date)
-  fetch("https://abacus.jasoncameron.dev/hit/"+KEY+"-"+today).catch(function(){});
-  fetch("https://abacus.jasoncameron.dev/value/"+KEY+"-"+today)
-    .then(function(r){return r.text();})
-    .then(function(n){ todayEl.textContent = Number(n).toLocaleString(); })
-    .catch(function(){ todayEl.textContent = "—"; });
-})();
-</script>
   <script>
   (function(){
     var TZ='Asia/Shanghai';
