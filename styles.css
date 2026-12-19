@@ -9,21 +9,8 @@
 .clock-sep{color:#66d1c8;animation:clockBlink 2s step-end infinite}
 #clockSS{color:#66d1c8}
 .clock-date{margin-top:10px;font-size:12px;color:#a9c0cb;letter-spacing:.04em}
-/* ===== Updated Lab Clock Timezone (Larger & Yellow) ===== */
-.clock-tz {
-    margin-top: 8px;
-    font-size: 12px;               /* Increased from 9px */
-    letter-spacing: 0.15em;
-    color: #fbbf24;                /* Professional warm yellow/amber */
-    text-transform: uppercase;
-    font-weight: 600;              /* Makes it stand out nicely */
-}
-.clock-tz::before {
-    content: '●';
-    margin-right: 6px;
-    color: #fbbf24;                /* Makes the pulsing dot yellow too */
-    animation: clockPulse 2s ease-in-out infinite;
-}
+.clock-tz{margin-top:8px;font-size:12px;letter-spacing:0.15em;color:#fbbf24;text-transform:uppercase;font-weight:600}
+.clock-tz::before{content:'●';margin-right:6px;color:#fbbf24;animation:clockPulse 2s ease-in-out infinite}
 .clock-cal{margin-top:16px;padding-top:14px;border-top:1px solid rgba(102,209,200,.18)}
 .cal-head{font-size:11px;letter-spacing:.1em;color:#cde2e7;margin-bottom:8px;text-transform:uppercase}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
@@ -35,7 +22,8 @@
 @keyframes clockPulse{0%,100%{opacity:1}50%{opacity:.3}}
 @media(max-width:850px){.lab-clock{top:96px;right:18px;bottom:auto;transform:none;width:auto;padding:12px 16px}.clock-time{font-size:1.3rem}.clock-date{font-size:10px}.clock-tz,.clock-cal{display:none}}
 @media(prefers-reduced-motion:reduce){.clock-sep,.clock-tz::before{animation:none}}
-/* ===== Hero text-size harmonization (append at end of styles.css) ===== */
+
+/* ===== Hero text-size harmonization ===== */
 .eyebrow{font-size:12px}
 .hero-kicker{font-size:14px}
 .hero-sub{font-size:clamp(16px,1.6vw,20px)}
@@ -43,163 +31,22 @@
 .hero-footer{font-size:11px;letter-spacing:.18em}
 .hero-footer b{margin-left:10px}
 .desktop-nav a{font-size:12px}
-/* clock + calendar harmony */
 .clock-date{font-size:13px}
 .cal-head{font-size:12px}
 .cal-cell{font-size:11px}
 .cal-dow{font-size:10px}
+@media(max-width:600px){.eyebrow{font-size:10px}.hero-kicker{font-size:11px}.hero-sub{font-size:14px}.text-link{font-size:12px}.hero-footer{font-size:9px}.desktop-nav a{font-size:11px}}
 
-/* keep mobile compact but readable */
-@media(max-width:600px){
-  .eyebrow{font-size:10px}
-  .hero-kicker{font-size:11px}
-  .hero-sub{font-size:14px}
-  .text-link{font-size:12px}
-  .hero-footer{font-size:9px}
-  .desktop-nav a{font-size:11px}
-}
-/* ===== Larger Lab Visits counter pill ===== */
-.visit-pill {
-  font-size: 13px !important;
-  padding: 10px 18px !important;
-  opacity: 1;
-  border-radius: 30px;
-  background: rgba(102, 209, 200, 0.12);
-  border: 1px solid rgba(102, 209, 200, 0.35);
-  box-shadow: 0 4px 16px rgba(102, 209, 200, 0.08);
-  margin-bottom: 10px;
-}
-.visit-ico {
-  color: #66d1c8;
-  font-size: 16px;
-}
-.visit-num, .visit-today {
-  font-size: 15px !important;
-  font-weight: 700;
-  color: #eaf3f5;
-  font-feature-settings: 'tnum';
-}
-.visit-today {
-  color: #66d1c8;
-}
-.visit-sep {
-  color: #3a5b6c;
-  margin: 0 2px;
-}
-.visit-lbl {
-  color: #a9c0cb;
-  font-size: 11px !important;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-weight: 500;
-}
-@media (max-width: 600px) {
-  .visit-pill {
-    font-size: 12px !important;
-    padding: 8px 14px !important;
-    margin-bottom: 12px;
-  }
-}
-/* ===== Faculty Grid (5 Columns) ===== */
-.faculty-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr); /* 5 columns as requested */
-    gap: 20px;
-    max-width: 1400px;
-    margin: 40px auto 0 auto;
-}
+/* ===== Visit counter pill (kept for safety; HTML removed) ===== */
+.visit-pill{font-size:13px !important;padding:10px 18px !important;opacity:1;border-radius:30px;background:rgba(102,209,200,0.12);border:1px solid rgba(102,209,200,0.35);box-shadow:0 4px 16px rgba(102,209,200,0.08);margin-bottom:10px}
+.visit-ico{color:#66d1c8;font-size:16px}
+.visit-num,.visit-today{font-size:15px !important;font-weight:700;color:#eaf3f5;font-feature-settings:'tnum'}
+.visit-today{color:#66d1c8}
+.visit-sep{color:#3a5b6c;margin:0 2px}
+.visit-lbl{color:#a9c0cb;font-size:11px !important;text-transform:uppercase;letter-spacing:0.12em;font-weight:500}
+@media(max-width:600px){.visit-pill{font-size:12px !important;padding:8px 14px !important;margin-bottom:12px}}
 
-/* Responsive: 4 cols on large tablets, 3 on tablets, 2 on mobile */
-@media (max-width: 1200px) { .faculty-grid { grid-template-columns: repeat(4, 1fr); } }
-@media (max-width: 992px)  { .faculty-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 768px)  { .faculty-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 480px)  { .faculty-grid { grid-template-columns: 1fr; } }
-
-/* Faculty Card Styling */
-.faculty-card {
-    background: #1a1a1a;
-    padding: 24px 18px;
-    border-radius: 12px;
-    border: 1px solid #333;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transition: border-color 0.25s, transform 0.25s;
-}
-.faculty-card:hover {
-    border-color: #00d4ff;
-    transform: translateY(-4px);
-}
-.faculty-card img {
-    width: 110px;
-    height: 110px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 16px;
-    border: 3px solid #00d4ff;
-}
-.faculty-card h3 {
-    color: #fff;
-    font-size: 1.05rem;
-    margin: 0 0 8px;
-    line-height: 1.25;
-}
-.faculty-card .role {
-    color: #00d4ff;
-    font-weight: 700;
-    font-size: 0.85rem;
-    margin: 0 0 10px;
-}
-.faculty-card .area {
-    color: #ccc;
-    font-size: 0.8rem;
-    line-height: 1.45;
-    margin: 0 0 18px;
-    flex: 1; /* Pushes button to bottom */
-}
-.faculty-card .view-btn {
-    display: inline-block;
-    padding: 9px 20px;
-    background: #00d4ff;
-    color: #000;
-    text-decoration: none;
-    border-radius: 25px;
-    font-weight: 700;
-    font-size: 0.85rem;
-}
-.faculty-card .view-btn:hover {
-    background: #fff;
-}
-
-/* ===== Emeriti Section & Blinking Text ===== */
-.emeriti-section {
-    max-width: 1400px;
-    margin: 60px auto 0 auto;
-    text-align: center;
-}
-.emeriti-title {
-    color: #fff;
-    font-size: 1.5rem;
-    border-bottom: 2px solid #00a8cc;
-    display: inline-block;
-    padding-bottom: 10px;
-    margin-bottom: 30px;
-}
-.blink-text {
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: #00d4ff;
-    animation: pulse-color 2s infinite;
-    padding: 40px 0;
-    grid-column: 1 / -1; /* Spans full width */
-}
-@keyframes pulse-color {
-    0%   { color: #00d4ff; opacity: 1; }
-    50%  { color: #555555; opacity: 0.4; }
-    100% { color: #00d4ff; opacity: 1; }
-}
-/* ===== Faculty Grid (5 Columns) ===== */
+/* ===== Faculty Grid (5 Columns, responsive) — ONE clean copy ===== */
 .faculty-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;max-width:1400px;margin:40px auto 0 auto}
 .faculty-card{background:#1a1a1a;padding:24px 18px;border-radius:12px;border:1px solid #333;text-align:center;display:flex;flex-direction:column;align-items:center;transition:border-color .25s,transform .25s}
 .faculty-card:hover{border-color:#00d4ff;transform:translateY(-4px)}
@@ -214,8 +61,8 @@
 @media(max-width:768px){.faculty-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.faculty-grid{grid-template-columns:1fr}}
 
-/* ===== Emeriti + blinking text ===== */
+/* ===== Emeriti Section (inside LIGHT people-section bg #f7f9f8) ===== */
 .emeriti-section{max-width:1400px;margin:60px auto 0 auto;text-align:center}
 .emeriti-title{color:#102a3a;font-size:1.5rem;border-bottom:2px solid #00a8cc;display:inline-block;padding-bottom:10px;margin-bottom:30px}
-.blink-text{font-size:1.2rem;font-weight:bold;color:#00d4ff;animation:pulse-color 2s infinite;padding:40px 0;grid-column:1/-1}
-@keyframes pulse-color{0%{color:#00d4ff;opacity:1}50%{color:#555555;opacity:.4}100%{color:#00d4ff;opacity:1}}
+.blink-text{font-size:1.2rem;font-weight:bold;color:#00a8cc;animation:pulse-color 2s infinite;padding:40px 0;grid-column:1/-1}
+@keyframes pulse-color{0%{color:#00a8cc;opacity:1}50%{color:#888;opacity:.4}100%{color:#00a8cc;opacity:1}}
