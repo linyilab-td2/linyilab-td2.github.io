@@ -199,3 +199,23 @@
     50%  { color: #555555; opacity: 0.4; }
     100% { color: #00d4ff; opacity: 1; }
 }
+/* ===== Faculty Grid (5 Columns) ===== */
+.faculty-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;max-width:1400px;margin:40px auto 0 auto}
+.faculty-card{background:#1a1a1a;padding:24px 18px;border-radius:12px;border:1px solid #333;text-align:center;display:flex;flex-direction:column;align-items:center;transition:border-color .25s,transform .25s}
+.faculty-card:hover{border-color:#00d4ff;transform:translateY(-4px)}
+.faculty-card img{width:110px;height:110px;border-radius:50%;object-fit:cover;margin-bottom:16px;border:3px solid #00d4ff}
+.faculty-card h3{color:#fff;font-size:1.05rem;margin:0 0 8px;line-height:1.25}
+.faculty-card .role{color:#00d4ff;font-weight:700;font-size:.85rem;margin:0 0 10px}
+.faculty-card .area{color:#ccc;font-size:.8rem;line-height:1.45;margin:0 0 18px;flex:1}
+.faculty-card .view-btn{display:inline-block;padding:9px 20px;background:#00d4ff;color:#000;text-decoration:none;border-radius:25px;font-weight:700;font-size:.85rem}
+.faculty-card .view-btn:hover{background:#fff}
+@media(max-width:1200px){.faculty-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:992px){.faculty-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){.faculty-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.faculty-grid{grid-template-columns:1fr}}
+
+/* ===== Emeriti + blinking text ===== */
+.emeriti-section{max-width:1400px;margin:60px auto 0 auto;text-align:center}
+.emeriti-title{color:#102a3a;font-size:1.5rem;border-bottom:2px solid #00a8cc;display:inline-block;padding-bottom:10px;margin-bottom:30px}
+.blink-text{font-size:1.2rem;font-weight:bold;color:#00d4ff;animation:pulse-color 2s infinite;padding:40px 0;grid-column:1/-1}
+@keyframes pulse-color{0%{color:#00d4ff;opacity:1}50%{color:#555555;opacity:.4}100%{color:#00d4ff;opacity:1}}
